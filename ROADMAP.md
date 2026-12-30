@@ -32,6 +32,6 @@ See [measurements and limitations](docs/results.md) for the conditions of each r
 
 ## Longer term
 
-Document how to reproduce the fixed waveform tables and verify a second cell profile. The current design targets one test subscriber. Multi-user scheduling, voice, SMS and public-network operation are outside the current scope.
+Extend the [waveform generators](tools/waveform/README.md) to a second cell profile and verify it. The current design targets one test subscriber. Multi-user scheduling, voice, SMS and public-network operation are outside the current scope.
 
 [How to report an experiment](CONTRIBUTING.md)

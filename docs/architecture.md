@@ -163,4 +163,4 @@ In verbose mode, `DATA_DL` reports the count, mean and maximum CPU0 cycles per r
 | [main/ethernet.c](../main/ethernet.c) | RGMII, PHY configuration and DHCP |
 | [radio](../radio) | S31 clock assumptions, RF setup and vector memory copies |
 
-The firmware keeps 200 frequently used pages on chip and caches 639 pre-rotated pages plus up to ten fixed control waveforms in PSRAM. CPU1 uses 128-bit PIE for copying and PBCH overlay. CPU0 renders the changing payloads. The tables fix cell identity, SIBs and resource layout. Changing these parameters requires new tables. Offline generation and validation tools live outside this firmware project.
+The firmware keeps 200 frequently used pages on chip and caches 639 pre-rotated pages plus up to ten fixed control waveforms in PSRAM. CPU1 uses 128-bit PIE for copying and PBCH overlay. CPU0 renders the changing payloads. The tables fix cell identity, SIBs and resource layout. Changing these parameters requires new tables. The [host tools](../tools/waveform/README.md) regenerate the published tables and check every byte.

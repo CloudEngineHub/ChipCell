@@ -154,5 +154,5 @@ TCP 建连时，[初始序号生成](../main/lwip_isn.c)采用指定 SDK 中 lwI
 - [连接建立完成](../main/connection.c) 重组 SRB1 分段并提取初始 NAS。
 - [鉴权和注册](../main/eps.c)、[测试卡数据](../main/subscriber.c)与[接入处理](../main/access.h)负责注册和承载恢复。
 - [数据承载](../main/bearer.c)、[网关](../main/gateway.c)和[网页](../main/page.c)处理手机 IP 流量。
-- [波形表](../main/waveform) 包含固定的小区标识、系统信息和资源布局。改变这些参数需要重新生成表，离线工具单独维护。
+- [波形表](../main/waveform) 包含固定的小区标识、系统信息和资源布局。改变这些参数需要重新生成表。[主机工具](../tools/waveform/README.zh-CN.md) 可重新生成已发布的表并逐字节比对。
 - [以太网](../main/ethernet.c) 负责 RGMII、PHY 初始化和 DHCP。[硬件代码](../radio) 包含射频、时钟和向量搬运实现。

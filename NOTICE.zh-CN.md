@@ -4,9 +4,9 @@
 
 ChipCell 从作者的 babyLTE 实验仓库提交 `12fdb501db5fb23a827743861d267c279c21087c` 独立提取 ESP32-S31 固件。编译无需原仓库或其 Git 历史。当前版本移除了基准负载与主机控制，独立实现了接收侧 128 点 FFT，提供本地网页和可选的有线 IPv4 转发。
 
-- ChipCell 沿用原固件 SPDX 声明，采用 [GPL 第 3 版或更高版本](LICENSE)。许可证原文保留英文。
+- ChipCell 固件沿用原有 SPDX 声明，采用 [GPL 第 3 版或更高版本](LICENSE)。许可证原文保留英文。
 - [ESPARGOS/esp-sdr](https://github.com/ESPARGOS/esp-sdr/tree/e74f2a470972ec163c247f1fe88d32e08579242a) 提供了 `radio/rx_pll_cal.h`、`radio/rf_profile.c` 和 `main/cal_radio.c` 使用的锁相环恢复算法与接收配置。上游采用 GPL 第 3 版或更高版本。
-- `main/waveform/dl.h` 是用 [srsRAN 4G](https://github.com/srsran/srsRAN_4G/tree/6bcbd9e5bf8686aa7085202cd847c5ddd64a9c16) 和作者的重采样、打包工具离线生成的数值数据。包含 1024 种 PBCH 帧波形、FIR 系数、128 点 IQ 页和 80 毫秒页调度。配套摘要用于播放前校验。主机生成程序与 srsRAN 库不在本发行包内。
+- `main/waveform/dl.h` 是用 [srsRAN 4G](https://github.com/srsran/srsRAN_4G/tree/6bcbd9e5bf8686aa7085202cd847c5ddd64a9c16) 和作者的重采样、打包工具离线生成的数值数据。包含 1024 种 PBCH 帧波形、FIR 系数、128 点 IQ 页和 80 毫秒页调度。配套摘要用于播放前校验。仓库包含[主机生成工具](tools/waveform/README.zh-CN.md)。链接 srsRAN 的 C 和 C++ 程序采用 [AGPL 第 3 版或更高版本](tools/waveform/AGPL-3.0.txt)。打包脚本、构建脚本和摘要程序采用 GPL 第 3 版或更高版本。脚本单独为主机编译 srsRAN。
 - `main/waveform/rar_sf9.h` 来自同一 srsRAN 版本的离线结果，包含子帧 9 前两个符号和 12 组压缩 QPSK 符号模式。改变小区、授权或临时标识需要重新生成。
 - `main/waveform/msg3_sf7.h` 的导频样本来自该版本离线生成的 UE 波形。其余表整合固定授权的加扰、交织、速率匹配和变换索引。修改上行配置后需要重新生成。
 - `main/waveform/setup_sf4.h` 的子帧 4 控制数据、差分 QPSK 掩码和子帧 1 的 PHICH 增量来自相同版本和固定 RRCConnectionSetup。改变小区、消息、资源分配或临时标识都需要重建数据。

@@ -19,7 +19,7 @@
 | 校频参考信号 | [main/cal_radio.c](../main/cal_radio.c) 和 [main/startup.h](../main/startup.h) | 接收机搜索 2330.0 和 2624.6 MHz，启动时也会检查保存的参考频点。它们只用于校频。 |
 | 本地 DNS | [域名和 A 记录](../main/local_dns.h) · [网关](../main/gateway.c) | 默认通过承载下发板端地址。更改 IP 时请同步更新 DNS 应答、手机源地址检查和承载参数。 |
 | APN 或 IP | [main/eps.c](../main/eps.c) 中的 `send_nas`、[网关](../main/gateway.c)、[承载](../main/bearer.c)、[IP 过滤](../main/ip_filter.h) | APN `babylte` 和手机地址 `172.16.0.2` 编在默认承载消息中。长度变化会影响二进制编码，地址和过滤规则也要配套。 |
-| 频段、PLMN、PCI、带宽或上下行时隙配比 | [波形表](../main/waveform/)与[固件架构](architecture.zh-CN.md) | 当前表和接入时序对应一个固定小区。要换配置，需重新生成并验证相关波形、信令及时序。离线生成器另行维护。 |
+| 频段、PLMN、PCI、带宽或上下行时隙配比 | [波形表](../main/waveform/)与[固件架构](architecture.zh-CN.md) | 当前表和接入时序对应一个固定小区。要换配置，需重新生成并验证相关波形、信令及时序。参见[离线生成器](../tools/waveform/README.zh-CN.md)。 |
 
 默认 **5 分钟（300 秒）** 是空闲超时时间。启用 `CONFIG_CHIPCELL_EXTEND_ON_UE=y` 后，手机持续回应时可一直发射。注册、承载恢复，或收到 CRC 通过且 MAC 结构有效的已调度上行回应时重新计时。回应可以不含用户数据。仅检测到接入前导或仅有下行发射均不续期。需要固定时长测试时关闭此项（`timer=fixed`）。
 

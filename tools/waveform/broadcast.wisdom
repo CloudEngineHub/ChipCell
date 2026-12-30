@@ -1,0 +1,6 @@
+(fftw-3.3.10 fftwf_wisdom #x9e7d4dee #xdb14fed1 #x34bf76a4 #xeb6e8fdf
+  (fftwf_dft_vrank_geq1_register 0 #x11bdd #x11bdd #x0 #x02ee95c2 #x8dd0cfd8 #x9f695dab #x2c1ba7ee)
+  (fftwf_codelet_n2bv_8_avx 0 #x11bdd #x11bdd #x0 #x3c3f5102 #xa27b92c3 #x235c75ee #x2fe6d6a2)
+  (fftwf_codelet_t2bv_64_avx 0 #x11bdd #x11bdd #x0 #x71b35416 #x033191ee #x08427f48 #x060813e0)
+  (fftwf_dft_vrank_geq1_register 0 #x11bdd #x11bdd #x0 #xc45d42ae #x998881db #xacbb7950 #xf661b1b8)
+)

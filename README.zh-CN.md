@@ -114,7 +114,7 @@ USB Serial/JTAG，115200。下表只列关键字。广播期间，首次到达�
 
 ## 源码从哪儿读？
 
-从[启动入口](main/main.c)看[射频播放](main/radio.c)和[注册](main/eps.c)，再看[网关](main/gateway.c)与[网页](main/page.c)。[架构指南](docs/architecture.zh-CN.md)说明了两个核心如何分工。仓库只包含固件和固定波形表，离线生成器、主机实验和 ESP-IDF 另行维护。
+从[启动入口](main/main.c)看[射频播放](main/radio.c)和[注册](main/eps.c)，再看[网关](main/gateway.c)与[网页](main/page.c)。[架构指南](docs/architecture.zh-CN.md)说明了两个核心如何分工。要重新生成 `main/waveform/` 下的 12 个头文件并逐字节比对，请看[波形表生成工具](tools/waveform/README.zh-CN.md)。
 
 相关项目有做 LTE 终端的 [NoModem](https://github.com/jonathanmuller/NoModem)、做无线电扫描的 [ESPsoup](https://github.com/pit711/ESPsoup) 和接收原始 IQ 的 [ESP-SDR](https://github.com/ESPARGOS/esp-sdr)。ChipCell 使用了 ESP-SDR 的部分接收与 PLL 代码。
 
